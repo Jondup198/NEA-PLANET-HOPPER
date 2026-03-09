@@ -15,11 +15,13 @@ import javax.swing.*;
 public class Main extends ApplicationAdapter {
 
     private Ball ball;
+    private Planet planet;
     ShapeRenderer sr;
 
     @Override
     public void create() {
         ball = new Ball();
+        planet = new Planet();
 
         sr = new ShapeRenderer();
 
@@ -30,6 +32,9 @@ public class Main extends ApplicationAdapter {
         ScreenUtils.clear(0, 0, 0, 0);
         sr.begin(ShapeRenderer.ShapeType.Filled);
         ball.draw(sr);
+        planet.draw(sr);
+        ball.gravity();
+        /*
         ball.movement();
         if(Gdx.input.isKeyJustPressed(Input.Keys.SPACE)){
             ball.jump();
@@ -41,6 +46,7 @@ public class Main extends ApplicationAdapter {
             ball.right();
         }
         ball.bounce();
+        */
         sr.end();
     }
 

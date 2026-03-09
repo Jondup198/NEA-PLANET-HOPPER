@@ -4,21 +4,36 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 
 public class Ball {
 
-    Vector2 location;
+    Planet planet = new Planet();
+
+    Vector2 ballLocation;
     Vector2 velocity;
-    Vector2 gravity;
+    float gravityStrength = 0.9f;
     Vector2 jumppower;
     Vector2 friction;
+    Vector2 ballToPlanet;
+    Vector2 gravityDirection;
     int rad = 10;
 
     public Ball(){
-        location = new Vector2(320, 10);
+        ballLocation = new Vector2(320, 10);
         velocity = new Vector2(0,0);
-        gravity = new Vector2(0,-0.9f);
         jumppower = new Vector2(0,12);
         friction = new Vector2(0.6f, 1);
+        ballToPlanet = new Vector2(planet.location.x - ballLocation.x, planet.location.y - ballLocation.y);
     }
 
+    public void gravity(){
+        gravityDirection = ballToPlanet.nor();
+        velocity.add(gravityDirection.scl(gravityStrength));
+        ballLocation.add(velocity);
+    }
+
+    public void initialVelocity(){
+
+    }
+
+    /*
     public void movement(){
         if(location.y > 11){
             velocity.add(gravity);
@@ -49,9 +64,12 @@ public class Ball {
         }
 
     }
+    */
 
     public void draw(ShapeRenderer sr){
-        sr.circle(location.x, location.y, rad);
+        sr.circle(ballLocation.x, ballLocation.y, rad);
         sr.setColor(1,1,1,1);
     }
+
 }
+
